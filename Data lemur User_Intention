@@ -1,0 +1,11 @@
+https://datalemur.com/questions/user-retention
+SELECT
+    EXTRACT(MONTH FROM u1.event_date) AS month,
+    COUNT(DISTINCT u1.user_id) AS monthly_active_users
+FROM user_actions u1
+JOIN user_actions u2
+    ON u1.user_id = u2.user_id
+    AND DATE_TRUNC('month', u2.event_date)
+        = DATE_TRUNC('month', u1.event_date) - INTERVAL '1 month'
+WHERE DATE_TRUNC('month', u1.event_date) = DATE '2022-07-01'
+GROUP BY month;
